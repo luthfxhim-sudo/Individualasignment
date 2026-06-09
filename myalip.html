@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alieff Aiman Bin Azami | Ocean Resume</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome (DIKEMASKINI: Ditambah bagi membolehkan ikon Instagram berfungsi) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    /* --- GLOBAL STYLE & SCROLLING --- */
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #071a2c, #0b3c49, #0f5e6e);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* --- NAVBAR --- */
+    .navbar {
+      background: rgba(7, 26, 44, 0.95) !important;
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(0, 198, 255, 0.2);
+      padding: 20px 0;
+      transition: all 0.3s ease;
+    }
+    .navbar-brand {
+      font-size: 1.6rem !important;
+      letter-spacing: 1px;
+    }
+    .navbar-nav .nav-link {
+      font-size: 1.15rem !important;
+      font-weight: 600;
+      padding: 10px 20px !important;
+      color: rgba(255, 255, 255, 0.85) !important;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #00c6ff !important;
+      transform: translateY(-2px);
+    }
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0;
+      left: 20px;
+      background-color: #00c6ff;
+      box-shadow: 0 0 10px #00c6ff;
+      transition: width 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover::after {
+      width: calc(100% - 40px);
+    }
+
+    /* --- HERO SECTION (HOME) --- */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(7, 26, 44, 0.4), rgba(7, 26, 44, 0.6)), url("image7.Jpeg") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      animation: oceanMove 12s ease-in-out infinite alternate;
+    }
+    .hero h1 {
+      font-size: 5rem;
+      font-weight: 700;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      letter-spacing: 2px;
+    }
+
+    /* --- TYPEWRITER ANIMATION --- */
+    .typewriter-box {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 40px;
+      margin-top: 10px;
+    }
+    .typing-effect {
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #00c6ff;
+      text-shadow: 0 2px 10px rgba(0, 198, 255, 0.4);
+      border-right: 3px solid #00c6ff;
+      white-space: nowrap;
+      overflow: hidden;
+      letter-spacing: 1px;
+      width: 0;
+      animation: typingMove 6s steps(30) infinite;
+    }
+
+    /* --- SECTIONS GENERAL --- */
+    .section { padding: 100px 20px; }
+    .section-title { text-align: center; font-weight: 700; margin-bottom: 50px; text-transform: uppercase; letter-spacing: 2px; }
+
+    /* --- GLASSMORPHISM CARDS --- */
+    .card-custom {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+    .card-custom:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #00c6ff;
+      box-shadow: 0 12px 40px rgba(0, 198, 255, 0.25);
+    }
+
+    /* --- FLOATING HOME BUTTON --- */
+    .home-btn {
+      position: fixed !important; 
+      bottom: 35px !important; 
+      right: 35px !important;
+      background: linear-gradient(45deg, rgba(0, 198, 255, 0.2), rgba(0, 114, 255, 0.2)) !important;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 15px 30px !important;
+      border-radius: 50px !important; 
+      color: rgba(255, 255, 255, 0.6) !important;
+      text-decoration: none !important; 
+      font-weight: 600 !important; 
+      font-size: 1.15rem !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important; 
+      z-index: 99999 !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+    .home-btn.scrolled {
+      background: linear-gradient(45deg, #00c6ff, #0072ff) !important;
+      color: white !important;
+      border-color: transparent !important;
+      box-shadow: 0 6px 25px rgba(0, 198, 255, 0.6) !important;
+      animation: wavePulse 2s infinite !important;
+    }
+    .home-btn:hover { 
+      transform: translateY(-8px) scale(1.05) !important; 
+      background: linear-gradient(45deg, #0072ff, #00c6ff) !important;
+      color: white !important;
+      box-shadow: 0 10px 30px rgba(0, 198, 255, 0.8) !important;
+      opacity: 1 !important;
+    }
+
+    /* --- WAVE TRANSITION OVERLAY --- */
+    #wave-transition {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: #0b3c49; z-index: 999999;
+      transform: translateY(100%);
+      transition: transform 0.8s ease-in-out;
+    }
+    #wave-transition.active { transform: translateY(0); }
+    #wave-svg { position: absolute; bottom: 0; width: 100%; }
+
+    /* --- ANIMATIONS KEYFRAMES --- */
+    @keyframes oceanMove { 0% { background-position: center 50%; } 100% { background-position: center 53%; } }
+    @keyframes typingMove {
+      0%, 100% { width: 0; border-right-color: #00c6ff; }
+      45%, 55% { width: 100%; border-right-color: #00c6ff; }
+      90% { width: 0; border-right-color: transparent; }
+    }
+    @keyframes wavePulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 198, 255, 0.7); }
+      70% { box-shadow: 0 0 0 18px rgba(0, 198, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 198, 255, 0); }
+    }
+
+    /* --- HOBBY STYLES --- */
+    .hobby-section-ocean {
+      padding: 100px 20px;
+      position: relative;
+      background: linear-gradient(rgba(7, 26, 44, 0.8), rgba(11, 60, 73, 0.85)), url("img12.Jpeg") center/cover no-repeat fixed;
+      overflow: hidden;
+    }
+    .hobby-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 26, 44, 0.3); z-index: 0; }
+    .card-hobby-premium {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      height: 100%;
+    }
+    .card-hobby-premium:hover {
+      transform: translateY(-12px) scale(1.02);
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #00c6ff;
+      box-shadow: 0 15px 35px rgba(0, 198, 255, 0.3);
+    }
+    .hobby-img-wrapper { width: 100%; height: 200px; overflow: hidden; position: relative; }
+    .hobby-card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .card-hobby-premium:hover .hobby-card-img { transform: scale(1.1); }
+    .hobby-card-body { padding: 25px 20px; text-align: center; position: relative; }
+    .hobby-icon-badge {
+      position: absolute; top: -25px; left: 50%; transform: translateX(-50%);
+      width: 50px; height: 50px; background: linear-gradient(45deg, #00c6ff, #0f5e6e);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; box-shadow: 0 4px 10px rgba(0, 198, 255, 0.4); border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    .hobby-card-body h4 { font-size: 1.15rem; font-weight: 600; margin-top: 10px; margin-bottom: 0; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+
+    /* --- INTEREST STYLES --- */
+    .interest-section-ocean {
+      padding: 100px 20px !important; position: relative !important;
+      background: linear-gradient(rgba(7, 26, 44, 0.85), rgba(11, 60, 73, 0.9)), url("img18.Jpeg") center/cover no-repeat fixed !important;
+      overflow: hidden !important;
+    }
+    .interest-overlay { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; background: rgba(7, 26, 44, 0.2) !important; z-index: 0 !important; }
+    .bubble-ocean-container { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 40px !important; padding: 40px 0 !important; max-width: 1200px !important; margin: 0 auto !important; }
+    .interest-bubble-wrapper { position: relative !important; transition: transform 0.4s ease !important; width: 200px !important; height: 200px !important; }
+    .float-speed-1 { animation: floatBubbleOcean 6s ease-in-out infinite alternate !important; }
+    .float-speed-2 { animation: floatBubbleOcean 4.5s ease-in-out infinite alternate-reverse !important; }
+    .float-speed-3 { animation: floatBubbleOcean 7s ease-in-out infinite alternate !important; }
+    .delay-bubble { animation-delay: 1.2s !important; }
+    .interest-sea-bubble {
+      width: 200px !important; height: 200px !important; position: relative !important; border-radius: 50% !important; overflow: hidden !important;
+      border: 3px solid rgba(255, 255, 255, 0.4) !important;
+      box-shadow: inset 0 20px 30px rgba(255, 255, 255, 0.3), inset 10px 0 20px rgba(0, 198, 255, 0.2), inset -10px -20px 30px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(0, 198, 255, 0.35) !important;
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important; cursor: pointer !important;
+    }
+    .interest-bubble-img { width: 100% !important; height: 100% !important; display: block !important; object-fit: cover !important; border-radius: 50% !important; filter: brightness(0.85) contrast(1.05) !important; transition: transform 0.6s ease !important; }
+    .interest-bubble-glow { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 50%) !important; pointer-events: none !important; z-index: 2 !important; border-radius: 50% !important; }
+    .interest-bubble-wrapper:hover { transform: scale(1.12) !important; z-index: 10 !important; }
+    .interest-bubble-wrapper:hover .interest-sea-bubble { border-color: #00c6ff !important; box-shadow: inset 0 20px 40px rgba(255, 255, 255, 0.5), inset -10px -20px 30px rgba(0, 0, 0, 0.3), 0 20px 45px rgba(0, 198, 255, 0.65) !important; }
+    .interest-bubble-wrapper:hover .interest-bubble-img { transform: scale(1.1) !important; }
+    .interest-bubble-overlay { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; background: rgba(7, 26, 44, 0.4) !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; padding: 15px !important; z-index: 3 !important; border-radius: 50% !important; transition: background 0.4s !important; }
+    .interest-bubble-wrapper:hover .interest-bubble-overlay { background: rgba(7, 26, 44, 0.2) !important; }
+    .bubble-icon { font-size: 2rem !important; margin-bottom: 8px !important; display: block !important; }
+    .interest-bubble-overlay h4 { font-size: 0.9rem !important; font-weight: 700 !important; color: #ffffff !important; margin: 0 !important; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85) !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; }
+    @keyframes floatBubbleOcean { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-12px) translateX(5px) rotate(1deg); } 100% { transform: translateY(-24px) translateX(-3px) rotate(-1deg); } }
+
+    /* --- PLACES STYLES --- */
+    .places-section-ocean { padding: 100px 20px !important; position: relative !important; background: linear-gradient(rgba(7, 26, 44, 0.82), rgba(15, 94, 110, 0.85)), url("img24.Jpeg") center/cover no-repeat fixed !important; overflow: hidden !important; }
+    .places-overlay { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; background: rgba(7, 26, 44, 0.2) !important; z-index: 0 !important; }
+    .polaroid-link { text-decoration: none !important; display: block !important; }
+    .polaroid-card { background: #ffffff !important; padding: 15px 15px 25px 15px !important; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important; border-radius: 4px !important; transition: all 0.4s ease-in-out !important; width: 260px !important; position: relative !important; }
+    .polaroid-img-box { width: 100% !important; height: 200px !important; background: #eee !important; overflow: hidden !important; position: relative !important; border: 1px solid #ddd !important; }
+    .polaroid-img-box img { width: 100% !important; height: 100% !important; object-fit: cover !important; transition: transform 0.5s ease !important; }
+    .polaroid-caption { padding-top: 15px !important; text-align: center !important; }
+    .polaroid-caption h4 { font-family: 'Poppins', sans-serif !important; font-size: 1.1rem !important; font-weight: 700 !important; color: #222222 !important; margin-bottom: 5px !important; }
+    .polaroid-caption p { font-size: 0.8rem !important; color: #666666 !important; margin: 0 !important; }
+    .polaroid-pin { position: absolute !important; top: -8px; left: 50%; transform: translateX(-50%); width: 12px; height: 12px; background: #ff4757 !important; border-radius: 50% !important; box-shadow: 0 2px 4px rgba(0,0,0,0.3) !important; z-index: 5 !important; }
+    .polaroid-pin::after { content: '' !important; position: absolute !important; top: 3px; left: 3px; width: 4px; height: 4px; background: rgba(255,255,255,0.6) !important; border-radius: 50% !important; }
+    .tilt-left { transform: rotate(-4deg); }
+    .tilt-right { transform: rotate(4deg); }
+    .tilt-left-subtle { transform: rotate(-2deg); }
+    .tilt-right-subtle { transform: rotate(3deg); }
+    .polaroid-link:hover .polaroid-card { transform: rotate(0deg) scale(1.08) translateY(-10px) !important; box-shadow: 0 20px 35px rgba(0, 198, 255, 0.5) !important; background: #fbfbfb !important; }
+    .polaroid-link:hover .polaroid-img-box img { transform: scale(1.05) !important; }
+
+    /* --- SOCIAL MEDIA STYLES --- */
+    .social-section-ocean { padding: 100px 20px !important; position: relative !important; background: linear-gradient(rgba(7, 26, 44, 0.85), rgba(7, 26, 44, 0.9)) , url("img27.Jpeg") center/cover no-repeat fixed !important; overflow: hidden !important; }
+    .social-overlay { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; background: radial-gradient(circle at 50% 50%, rgba(15, 94, 110, 0.2), transparent 75%) !important; z-index: 0 !important; }
+    .social-link-wrapper { text-decoration: none !important; display: block !important; }
+    .social-premium-card { background: rgba(255, 255, 255, 0.03) !important; backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; border-radius: 24px !important; overflow: hidden !important; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3) !important; height: 100% !important; position: relative !important; }
+    .instagram-glow:hover { border-color: #f15bb5 !important; box-shadow: 0 15px 30px rgba(241, 91, 181, 0.3) !important; transform: translateY(-8px) !important; background: rgba(255, 255, 255, 0.07) !important; }
+    .tiktok-glow:hover { border-color: #00f2fe !important; box-shadow: 0 15px 30px rgba(0, 242, 254, 0.3) !important; transform: translateY(-8px) !important; background: rgba(255, 255, 255, 0.07) !important; }
+    .social-img-container { width: 100% !important; height: 250px !important; overflow: hidden !important; position: relative !important; }
+    .social-card-img { width: 100% !important; height: 100% !important; object-fit: cover !important; transition: transform 0.6s ease !important; }
+    .social-premium-card:hover .social-card-img { transform: scale(1.05) !important; }
+    .social-badge-icon { position: absolute !important; bottom: -20px !important; right: 25px !important; width: 50px !important; height: 50px !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 1.5rem !important; color: #ffffff !important; box-shadow: 0 4px 15px rgba(0,0,0,0.4) !important; z-index: 2 !important; }
+    .ig-icon { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) !important; }
+    .tt-icon { background: #000000 !important; border: 1px solid rgba(255,255,255,0.2) !important; }
+    .social-info-body { padding: 35px 25px 25px 25px !important; }
+    .social-info-body h4 { font-size: 1.3rem !important; font-weight: 700 !important; color: #ffffff !important; margin-bottom: 4px !important; text-shadow: 0 2px 4px rgba(0,0,0,0.5) !important; }
+    .social-info-body p { font-size: 0.95rem !important; color: rgba(255, 255, 255, 0.6) !important; margin-bottom: 20px !important; }
+    .social-action-btn { font-size: 0.85rem !important; font-weight: 600 !important; letter-spacing: 0.5px !important; text-transform: uppercase !important; transition: color 0.3s !important; }
+    .instagram-glow .social-action-btn { color: #f15bb5 !important; }
+    .tiktok-glow .social-action-btn { color: #00f2fe !important; }
+    .social-premium-card:hover .social-action-btn { text-decoration: underline !important; }
+
+    /* --- FOOTER STYLES --- */
+    footer { text-align: center; padding: 30px 20px; background: #071a2c; border-top: 1px solid rgba(0, 198, 255, 0.1); }
+  </style>
+</head>
+
+<body>
+
+  <!-- WAVE TRANSITION OVERLAY -->
+  <div id="wave-transition">
+    <svg id="wave-svg" viewBox="0 0 1440 320">
+      <path fill="#0f5e6e" fill-opacity="1" d="M0,192L80,170.7C160,149,320,107,480,96C640,85,800,107,960,144C1120,181,1280,235,1360,261.3L1440,288L1440,0L0,0Z"></path>
+    </svg>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+    <div class="container">
+      <a class="navbar-brand text-white fw-bold" href="#" onclick="goWave(event, '#home')">🌊 Alieff Aiman</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link text-white" href="#" onclick="goWave(event, '#home')">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#" onclick="goWave(event, '#about')">About</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#" onclick="goWave(event, '#education')">Education</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#" onclick="goWave(event, '#hobby')">Hobby</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#" onclick="goWave(event, '#interest')">Interest</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#" onclick="goWave(event, '#favorite-places')">Favorite Places</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#" onclick="goWave(event, '#social-media')">Social Media</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#" onclick="goWave(event, '#contact')">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME SECTION WITH TYPEWRITER ANIMATION -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h1 class="text-white mb-2">Alieff Aiman</h1>
+      <div class="typewriter-box">
+        <div class="typing-effect" id="typed-text">Welcome to My Personal Ocean Odyssey</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="section">
+    <div class="container position-relative z-1">
+      <h2 class="section-title text-white">About Me</h2>
+      
+      <div class="row align-items-center g-5">
+        <!-- LEFT COLUMN: PROFILE IMAGE WITH MOVING WAVE BORDER -->
+        <div class="col-lg-5 text-center">
+          <div class="ocean-avatar-wrapper">
+            <img src="img5.jpg" alt="Alieff Aiman" class="img-fluid rounded-circle shadow" style="max-width: 280px; border: 4px solid #00c6ff;">
+          </div>
+        </div>
+        
+        <!-- RIGHT COLUMN: STORY CONTENT -->
+        <div class="col-lg-7">
+          <div class="card-custom">
+            <div class="d-block mb-3" style="min-height: 40px;">
+              <h3 class="text-white fw-bold" style="font-size: 1.8rem; border-right: 3px solid #00c6ff; display: inline-block; padding-right: 10px;">
+                Assalamualaikum & Hello Everyone!
+              </h3>
+            </div>
+            
+            <h4 class="mb-3" style="color: #00c6ff;">My name is Alieff Aiman Bin Azami (Aiman)</h4>
+            
+            <p>
+              I am a student who is passionate about history, art, and exploring interesting places. 
+              I enjoy learning about different cultures, traditions, and the unique stories behind every place I visit. 
+              Through these experiences, I gain new knowledge and a better understanding of the world around me.
+            </p>
+            
+            <p>
+              With a background in Library Informatics Studies, I believe that the world is like a vast ocean of knowledge 
+              filled with endless opportunities to learn and grow. Every historical event, piece of art, and cultural 
+              experience is like a wave that carries me further into understanding the richness and diversity of our world.
+            </p>
+            
+            <!-- Motivation Quote Box -->
+            <div class="mt-4 p-3 rounded" style="background: rgba(0, 198, 255, 0.1); border-left: 4px solid #00c6ff;">
+              <p class="mb-0 fw-bold" style="font-size: 1.2rem; color: #00c6ff;">
+                “I will try.”
+              </p>
+              <small class="text-white-50 d-block mt-1">
+                These simple words motivate me to stay positive, face challenges with confidence, and keep moving forward toward my goals.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION SECTION -->
+  <section id="education" class="section">
+    <div class="container position-relative z-1">
+      <h2 class="section-title text-white">Education</h2>
+
+      <!-- Timeline flexbox menegak -->
+      <div class="d-flex flex-column align-items-center justify-content-center">
+        
+        <!-- BUBBLE 1: SK FELDA SELASIH -->
+        <div class="mb-2 text-center">
+          <div class="card-custom d-flex flex-column align-items-center justify-content-center" style="width: 220px; height: 220px; border-radius: 50%;">
+            <img src="img1.jpeg" alt="SK Felda Selasih" style="border-radius: 50%; object-fit: contain; background: white; padding: 4px; width: 65px; height: 65px;">
+            <div class="mt-2">
+              <h3 style="font-size: 0.95rem; margin-bottom: 2px;">SK Felda Selasih</h3>
+              <p class="mb-1" style="font-size: 0.75rem; opacity: 0.9;">Primary School</p>
+              <small style="color: #00c6ff; font-weight: 600; font-size: 0.75rem; display: block;">2012 - 2018</small>
+            </div>
+          </div>
+        </div>
+        
+        <!-- ARROW 1 -->
+        <div class="my-2">
+          <svg viewBox="0 0 24 24" style="width: 32px; height: 32px;" fill="none" stroke="#00c6ff" stroke-width="2"><path d="M12 4v16m0 0l-4-4m4 4l4-4"/></svg>
+        </div>
+        
+        <!-- BUBBLE 2: SMK TOKDOR -->
+        <div class="mb-2 text-center">
+          <div class="card-custom d-flex flex-column align-items-center justify-content-center" style="width: 220px; height: 220px; border-radius: 50%;">
+            <img src="img2.jpeg" alt="SMK Tok Dor" style="border-radius: 50%; object-fit: contain; background: white; padding: 4px; width: 65px; height: 65px;">
+            <div class="mt-2">
+              <h3 style="font-size: 0.95rem; margin-bottom: 2px;">SMK Tokdor</h3>
+              <p class="mb-1" style="font-size: 0.75rem; opacity: 0.9;">Secondary School</p>
+              <small style="color: #00c6ff; font-weight: 600; font-size: 0.75rem; display: block;">2019 - 2024</small>
+            </div>
+          </div>
+        </div>
+        
+        <!-- ARROW 2 -->
+        <div class="my-2">
+          <svg viewBox="0 0 24 24" style="width: 32px; height: 32px;" fill="none" stroke="#00c6ff" stroke-width="2"><path d="M12 4v16m0 0l-4-4m4 4l4-4"/></svg>
+        </div>
+        
+        <!-- BUBBLE 3: UITM KEDAH BRANCH -->
+        <div class="mb-4 text-center">
+          <div class="card-custom d-flex flex-column align-items-center justify-content-center" style="width: 220px; height: 220px; border-radius: 50%;">
+            <img src="img3.jpeg" alt="University" style="border-radius: 50%; object-fit: contain; background: white; padding: 4px; width: 65px; height: 65px;">
+            <div class="mt-2">
+              <h3 style="font-size: 0.95rem; margin-bottom: 2px;">UiTM Kedah Branch</h3>
+              <p class="mb-1" style="font-size: 0.75rem; opacity: 0.9;">University</p>
+              <small style="color: #00c6ff; font-weight: 600; font-size: 0.75rem; display: block;">2024 - Present</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Kad Butiran Tambahan Grid Bootstrap -->
+      <div class="container mt-5">
+        <div class="row g-4 justify-content-center mx-auto" style="max-width: 800px;">
+          <div class="col-md-6">
+            <div class="card-custom text-center fw-bold py-3">
+              📚 Library & Information Studies
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card-custom text-center fw-bold py-3">
+              🧠 Independent Learning & Exploration
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOBBY SECTION -->
+  <section id="hobby" class="hobby-section-ocean">
+    <div class="hobby-overlay"></div>
+    
+    <div class="container position-relative z-1">
+      <h2 class="section-title text-white">My Hobby</h2>
+      <div class="row g-4 justify-content-center">
+        
+        <!-- HOBBY 1: FOOD -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card-hobby-premium">
+            <div class="hobby-img-wrapper">
+              <img src="img8.Jpeg" alt="Food" class="hobby-card-img">
+            </div>
+            <div class="hobby-card-body">
+              <span class="hobby-icon-badge">🍳</span>
+              <h4>Food & Culinary</h4>
+            </div>
+          </div>
+        </div>
+        
+        <!-- HOBBY 2: BOOKS & HISTORY -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card-hobby-premium">
+            <div class="hobby-img-wrapper">
+              <img src="img9.Jpeg" alt="Books & History" class="hobby-card-img">
+            </div>
+            <div class="hobby-card-body">
+              <span class="hobby-icon-badge">📜</span>
+              <h4>Books & History</h4>
+            </div>
+          </div>
+        </div>
+        
+        <!-- HOBBY 3: ART -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card-hobby-premium">
+            <div class="hobby-img-wrapper">
+              <img src="img10.Jpeg" alt="Art" class="hobby-card-img">
+            </div>
+            <div class="hobby-card-body">
+              <span class="hobby-icon-badge">🎨</span>
+              <h4>Art & Creativity</h4>
+            </div>
+          </div>
+        </div>
+        
+        <!-- HOBBY 4: TRAVEL -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card-hobby-premium">
+            <div class="hobby-img-wrapper">
+              <img src="img11.Jpeg" alt="Travel" class="hobby-card-img">
+            </div>
+            <div class="hobby-card-body">
+              <span class="hobby-icon-badge">✈️</span>
+              <h4>Travel & Explore</h4>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEREST SECTION (BUBBLE EDITION) -->
+  <section id="interest" class="interest-section-ocean">
+    <div class="interest-overlay"></div>
+    
+    <div class="container position-relative z-1">
+      <h2 class="section-title text-white mb-2">My Interests</h2>
+      
+      <p class="text-center mx-auto mb-5 text-white-50" style="max-width: 650px; font-size: 1rem; line-height: 1.6; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+        Beyond my academic pursuits, these are the sparks that fuel my curiosity, creativity, and lifestyle. From exploring the beauty of nature and heritage to staying active and creative, each interest shapes who I am.
+      </p>
+      
+      <div class="bubble-ocean-container">
+        
+        <!-- BUBBLE 1: NATURE -->
+        <div class="interest-bubble-wrapper float-speed-1">
+          <div class="interest-sea-bubble">
+            <img src="img13.Jpeg" alt="Nature" class="interest-bubble-img">
+            <div class="interest-bubble-glow"></div>
+            <div class="interest-bubble-overlay">
+              <span class="bubble-icon">🌿</span>
+              <h4>Nature</h4>
+            </div>
+          </div>
+        </div>
+        
+        <!-- BUBBLE 2: JOGGING -->
+        <div class="interest-bubble-wrapper float-speed-2">
+          <div class="interest-sea-bubble">
+            <img src="img14.Jpeg" alt="Jogging" class="interest-bubble-img">
+            <div class="interest-bubble-glow"></div>
+            <div class="interest-bubble-overlay">
+              <span class="bubble-icon">🏃‍♂️</span>
+              <h4>Jogging</h4>
+            </div>
+          </div>
+        </div>
+        
+        <!-- BUBBLE 3: MOTORBIKE -->
+        <div class="interest-bubble-wrapper float-speed-3">
+          <div class="interest-sea-bubble">
+            <img src="img15.Jpeg" alt="Motorbike" class="interest-bubble-img">
+            <div class="interest-bubble-glow"></div>
+            <div class="interest-bubble-overlay">
+              <span class="bubble-icon">🏍️</span>
+              <h4>Motorbike</h4>
+            </div>
+          </div>
+        </div>
+        
+        <!-- BUBBLE 4: HERITAGE PRESERVATION -->
+        <div class="interest-bubble-wrapper float-speed-1 delay-bubble">
+          <div class="interest-sea-bubble">
+            <img src="img16.Jpeg" alt="Heritage" class="interest-bubble-img">
+            <div class="interest-bubble-glow"></div>
+            <div class="interest-bubble-overlay">
+              <span class="bubble-icon">🏛️</span>
+              <h4>Heritage</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUBBLE 5: DIGITAL ART -->
+        <div class="interest-bubble-wrapper float-speed-2 delay-bubble">
+          <div class="interest-sea-bubble">
+            <img src="img17.Jpeg" alt="Digital Art" class="interest-bubble-img">
+            <div class="interest-bubble-glow"></div>
+            <div class="interest-bubble-overlay">
+              <span class="bubble-icon">💻</span>
+              <h4>Digital Art</h4>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAVORITE PLACES SECTION -->
+  <section id="favorite-places" class="places-section-ocean">
+    <div class="places-overlay"></div>
+    
+    <div class="container position-relative z-1">
+      <h2 class="section-title text-white mb-2">My Favorite Places</h2>
+      
+      <p class="text-center mx-auto mb-5 text-white-50" style="max-width: 650px; font-size: 1rem; line-height: 1.6; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+        Every destination has a story. Here are some of my favorite places that inspire me. Click on any Polaroid photo to explore its location directly on Google Maps!
+      </p>
+      
+      <div class="row g-5 justify-content-center">
+        
+        <!-- PLACE 1: PULAU REDANG -->
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <a href="https://maps.google.com/?q=Pulau+Redang+Terengganu" target="_blank" class="polaroid-link">
+            <div class="polaroid-card tilt-left">
+              <div class="polaroid-img-box">
+                <img src="img19.Jpeg" alt="Pulau Redang">
+                <div class="polaroid-pin"></div>
+              </div>
+              <div class="polaroid-caption">
+                <h4>Pulau Redang</h4>
+                <p>📍 Terengganu, Malaysia</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <!-- PLACE 2: KUALA TERENGGANU -->
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <a href="https://maps.google.com/?q=Kuala+Terengganu+Terengganu" target="_blank" class="polaroid-link">
+            <div class="polaroid-card tilt-right">
+              <div class="polaroid-img-box">
+                <img src="img20.Jpeg" alt="Kuala Terengganu">
+                <div class="polaroid-pin"></div>
+              </div>
+              <div class="polaroid-caption">
+                <h4>Kuala Terengganu</h4>
+                <p>📍 Terengganu, Malaysia</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <!-- PLACE 3: GEORGETOWN -->
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <a href="https://maps.google.com/?q=George+Town+Penang" target="_blank" class="polaroid-link">
+            <div class="polaroid-card tilt-left-subtle">
+              <div class="polaroid-img-box">
+                <img src="img21.Jpeg" alt="Georgetown">
+                <div class="polaroid-pin"></div>
+              </div>
+              <div class="polaroid-caption">
+                <h4>Georgetown</h4>
+                <p>📍 Penang, Malaysia</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <!-- PLACE 4: PERLIS -->
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <a href="https://maps.google.com/?q=Perlis" target="_blank" class="polaroid-link">
+            <div class="polaroid-card tilt-right-subtle">
+              <div class="polaroid-img-box">
+                <img src="img22.Jpeg" alt="Perlis">
+                <div class="polaroid-pin"></div>
+              </div>
+              <div class="polaroid-caption">
+                <h4>Perlis</h4>
+                <p>📍 Northern Region, Malaysia</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- PLACE 5: BANJARAN TITIWANGSA -->
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <a href="https://maps.google.com/?q=Banjaran+Titiwangsa" target="_blank" class="polaroid-link">
+            <div class="polaroid-card tilt-left">
+              <div class="polaroid-img-box">
+                <img src="img23.Jpeg" alt="Banjaran Titiwangsa">
+                <div class="polaroid-pin"></div>
+              </div>
+              <div class="polaroid-caption">
+                <h4>Banjaran Titiwangsa</h4>
+                <p>📍 Main Range, Malaysia</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL MEDIA SECTION -->
+  <section id="social-media" class="social-section-ocean">
+    <div class="social-overlay"></div>
+    
+    <div class="container position-relative z-1">
+      <h2 class="section-title text-white mb-2">Connect With Me</h2>
+      
+      <p class="text-center mx-auto mb-5 text-white-50" style="max-width: 650px; font-size: 1rem; line-height: 1.6; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+        Let's stay connected! Click on the cards below to explore my digital footprints, daily stories, and creative content on Instagram and TikTok.
+      </p>
+      
+      <div class="row g-4 justify-content-center">
+        
+        <!-- INSTAGRAM CARD -->
+        <div class="col-md-5 col-sm-10">
+          <a href="https://www.instagram.com/luth_fxhim?igsh=MnF2ZG5ma3BoNnNv" target="_blank" class="social-link-wrapper">
+            <div class="social-premium-card instagram-glow">
+              <div class="social-img-container">
+                <img src="img25.Jpeg" alt="Instagram Profile" class="social-card-img">
+                <div class="social-badge-icon ig-icon">
+                  <i class="fab fa-instagram"></i>
+                </div>
+              </div>
+              <div class="social-info-body">
+                <h4>Instagram</h4>
+                <p>@luth_fxhim</p>
+                <span class="social-action-btn">Visit Profile →</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <!-- TIKTOK CARD -->
+        <div class="col-md-5 col-sm-10">
+          <a href="https://www.tiktok.com/@aware_melo?_r=1" target="_blank" class="social-link-wrapper">
+            <div class="social-premium-card tiktok-glow">
+              <div class="social-img-container">
+                <img src="img26.Jpeg" alt="TikTok Profile" class="social-card-img">
+                <div class="social-badge-icon tt-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" style="width: 20px; height: 20px;"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+                </div>
+              </div>
+              <div class="social-info-body">
+                <h4>TikTok</h4>
+                <p>@aware_melo</p>
+                <span class="social-action-btn">Visit Profile →</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ <!-- CONTACT SECTION -->
+  <section id="contact" class="section container-fluid" style="background: linear-gradient(rgba(7, 26, 44, 0.85), rgba(7, 26, 44, 0.9)), url('img27.jpeg') center/cover no-repeat; padding: 100px 20px;">
+    <div class="container position-relative z-1">
+      <h2 class="section-title text-white">Contact</h2>
+      
+      <div class="card-custom text-center mx-auto" style="max-width: 600px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1);">
+        
+        <!-- EMAIL -->
+        <p class="fs-5 mb-3">
+          <i class="fas fa-envelope me-2" style="color: #00c6ff;"></i>
+          <strong>Email:</strong> 
+          <a href="mailto:luthfxhim@gmail.com" class="text-white text-decoration-none" style="transition: color 0.3s;" onmouseover="this.style.color='#00c6ff'" onmouseout="this.style.color='white'">
+            luthfxhim@gmail.com
+          </a>
+        </p>
+        
+        <!-- PHONE -->
+        <p class="fs-5 mb-3">
+          <i class="fas fa-phone me-2" style="color: #00c6ff;"></i>
+          <strong>Phone:</strong> 
+          <a href="tel:+601139163313" class="text-white text-decoration-none" style="transition: color 0.3s;" onmouseover="this.style.color='#00c6ff'" onmouseout="this.style.color='white'">
+            011-39163313
+          </a>
+        </p>
+        
+        <!-- INSTAGRAM -->
+        <p class="fs-5 mb-3">
+          <i class="fab fa-instagram me-2" style="color: #00c6ff;"></i>
+          <strong>Instagram:</strong> 
+          <a href="https://www.instagram.com/luth_fxhim?igsh=MnF2ZG5ma3BoNnNv" target="_blank" class="text-white text-decoration-none" style="transition: color 0.3s;" onmouseover="this.style.color='#00c6ff'" onmouseout="this.style.color='white'">
+            luth_fxhim
+          </a>
+        </p>
+        
+        <!-- LOCATION -->
+        <p class="fs-5 mb-0">
+          <i class="fas fa-map-marker-alt me-2" style="color: #ff4757;"></i>
+          📍 Malaysia
+        </p>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="mb-0">© 2026 Alieff Aiman Bin Azami | Ocean Resume 🌊</p>
+  </footer>
+
+  <!-- FLOATING HOME BUTTON -->
+  <a href="#" class="home-btn" id="floatingHomeBtn" onclick="goWave(event, '#home')">🌊 Top</a>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- GLOBAL LOGIK SCRIPT -->
+  <script>
+   
+    function goWave(event, targetId) {
+      event.preventDefault();
+      const transition = document.getElementById('wave-transition');
+      if (!transition) return;
+      
+      transition.classList.add('active');
+      
+      setTimeout(() => {
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'auto' });
+        }
+      }, 400);
+
+      setTimeout(() => {
+        transition.classList.remove('active');
+      }, 900);
+    }
+
+    window.addEventListener('scroll', function() {
+      const homeBtn = document.getElementById('floatingHomeBtn');
+      if (homeBtn) {
+        if (window.scrollY > 150) {
+          homeBtn.classList.add('scrolled');
+        } else {
+          homeBtn.classList.remove('scrolled');
+        }
+      }
+    });
+
+    
+    const phrases = [
+      "Welcome to My Personal Ocean Odyssey.",
+      "Library & Information Studies Student.",
+      "Passionate About Art and Heritage."
+    ];
+    let phraseIndex = 0;
+    const typedTextElement = document.getElementById('typed-text');
+
+    if (typedTextElement) {
+      typedTextElement.addEventListener('animationiteration', (e) => {
+        if (e.animationName === 'typingMove') {
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          typedTextElement.textContent = phrases[phraseIndex];
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
